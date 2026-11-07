@@ -30,6 +30,8 @@ class TEVR_Post_Type {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post_' . TEVR_POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
+		add_filter( 'manage_' . TEVR_POST_TYPE . '_posts_columns', array( $this, 'columns' ) );
+		add_action( 'manage_' . TEVR_POST_TYPE . '_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
 	}
 
 	public function register_post_type() {
@@ -52,6 +54,33 @@ class TEVR_Post_Type {
 				'show_in_rest'       => false, // Vetted through our own REST endpoints, same reasoning as every other CPT in this family.
 			)
 		);
+	}
+
+	public function columns( $cols ) {
+		return array(
+			'cb'       => $cols['cb'],
+			'title'    => $cols['title'],
+			'event'    => __( 'Event', 'tabletop-events-reviews' ),
+			'rating'   => __( 'Rating', 'tabletop-events-reviews' ),
+			'reviewer' => __( 'Reviewer', 'tabletop-events-reviews' ),
+			'date'     => $cols['date'],
+		);
+	}
+
+	public function column_content( $col, $post_id ) {
+		switch ( $col ) {
+			case 'event':
+				$event_id = (int) get_post_meta( $post_id, '_tevr_event_id', true );
+				echo $event_id ? esc_html( get_the_title( $event_id ) ) : '—';
+				break;
+			case 'rating':
+				$r = max( 0, min( 5, (int) get_post_meta( $post_id, '_tevr_rating', true ) ) );
+				echo esc_html( str_repeat( '★', $r ) . str_repeat( '☆', 5 - $r ) );
+				break;
+			case 'reviewer':
+				echo esc_html( get_post_meta( $post_id, '_tevr_reviewer_name', true ) );
+				break;
+		}
 	}
 
 	public function add_meta_box() {

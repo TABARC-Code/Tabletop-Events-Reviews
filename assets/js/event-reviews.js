@@ -21,7 +21,7 @@
 		fetch( REST + '/event/' + EVENT_ID )
 			.then( function ( r ) { return r.json(); } )
 			.then( function ( data ) {
-				root.innerHTML = summaryHtml( data ) + listHtml( data.reviews ) + formHtml();
+				root.innerHTML = summaryHtml( data ) + barsHtml( data ) + listHtml( data.reviews ) + formHtml();
 				bind( root );
 			} )
 			.catch( function () {
@@ -39,6 +39,15 @@
 				' from ' + data.count + ( data.count === 1 ? ' review' : ' reviews' ) +
 			'</p>'
 		);
+	}
+
+
+	function barsHtml( data ) {
+		if ( ! data.distribution || data.count < 2 ) return '';
+		return '<div class="tevr-bars">' + [ 5, 4, 3, 2, 1 ].map( function ( n ) {
+			var c = data.distribution[ n ] || 0;
+			return '<div class="tevr-bar-row"><span>' + n + '★</span><span class="tevr-bar"><span style="width:' + Math.round( c / data.count * 100 ) + '%"></span></span><span>' + c + '</span></div>';
+		} ).join( '' ) + '</div>';
 	}
 
 	function listHtml( reviews ) {

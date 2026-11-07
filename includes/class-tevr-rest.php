@@ -234,9 +234,13 @@ class TEVR_Rest {
 	private function build_payload( $posts, $include_event_title = false ) {
 		$reviews = array();
 		$total   = 0;
+		$dist    = array( 1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 0 );
 		foreach ( $posts as $post ) {
 			$rating = (int) get_post_meta( $post->ID, '_tevr_rating', true );
 			$total += $rating;
+			if ( isset( $dist[ $rating ] ) ) {
+				$dist[ $rating ]++;
+			}
 			$item   = array(
 				'name'    => get_post_meta( $post->ID, '_tevr_reviewer_name', true ),
 				'rating'  => $rating,
@@ -253,6 +257,7 @@ class TEVR_Rest {
 		return array(
 			'count'   => count( $reviews ),
 			'average' => $reviews ? round( $total / count( $reviews ), 1 ) : null,
+			'distribution' => $dist,
 			'reviews' => $reviews,
 		);
 	}

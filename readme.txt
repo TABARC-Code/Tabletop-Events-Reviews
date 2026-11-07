@@ -4,7 +4,7 @@ Tags: events, calendar, tabletop, reviews, testimonials
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Only if they fake a confirmed RSVP first, which the core plugin's own RSVP flow 
 Yes. Reviews start `pending` and only show up in the shortcodes once published, same as every other public submission in this plugin family.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added: star-rating breakdown bars, admin list columns (event, rating, reviewer).
 
 = 1.0.0 =
 * Initial release: tevr_review CPT, RSVP-gated submission, event and organiser review widgets.

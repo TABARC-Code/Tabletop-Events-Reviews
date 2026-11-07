@@ -3,7 +3,7 @@
  * Plugin Name:       Tabletop Events Calendar — Reviews
  * Plugin URI:        https://github.com/TABARC-Code/tabletop-events-reviews
  * Description:       Post-event ratings and testimonials for Tabletop Events Calendar organisers, gated to people who actually RSVP'd — a review can't be faked by someone who was never there. Requires the Tabletop Events Calendar plugin.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  tabletop-events-calendar
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'TEVR_VERSION', '1.0.0' );
+define( 'TEVR_VERSION', '1.1.0' );
 define( 'TEVR_PLUGIN_FILE', __FILE__ );
 define( 'TEVR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TEVR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
