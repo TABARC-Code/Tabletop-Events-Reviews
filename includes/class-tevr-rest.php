@@ -63,6 +63,12 @@ class TEVR_Rest {
 			return rest_ensure_response( array( 'success' => true ) ); // Honeypot.
 		}
 
+		// Open to anyone, and one of these sends mail on a stranger's behalf —
+		// slow down anyone hammering it. (Core's limiter; skipped if absent.)
+		if ( class_exists( 'TEC_Rate_Limit' ) && ! TEC_Rate_Limit::allow( 'tevr_submit', 6 ) ) {
+			return TEC_Rate_Limit::error();
+		}
+
 		$event_id = (int) ( $params['event_id'] ?? 0 );
 		$event    = get_post( $event_id );
 		if ( ! $event || TEC_POST_TYPE !== $event->post_type || 'publish' !== $event->post_status ) {
